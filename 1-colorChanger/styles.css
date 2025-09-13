@@ -1,0 +1,166 @@
+body{
+  font-family: 'Montserrat', sans-serif;
+  margin: 0;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #D6E6F2;
+  color: #374854;
+  transition: background-color 0.8s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dynamic background effect with multiple blurred circles */
+.animated-circles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.animated-circles .circle {
+  position: absolute;
+  background: rgba(174, 216, 238, 0.5);
+  border-radius: 50%;
+  animation: moveCircle 15s linear infinite;
+}
+
+.animated-circles .circle:nth-child(1) { top: 20%; left: 10%; width: 100px; height: 100px; animation-delay: 0s; }
+.animated-circles .circle:nth-child(2) { top: 50%; left: 80%; width: 150px; height: 150px; animation-delay: 5s; }
+.animated-circles .circle:nth-child(3) { top: 70%; left: 30%; width: 80px; height: 80px; animation-delay: 10s; }
+.animated-circles .circle:nth-child(4) { top: 80%; left: 50%; width: 120px; height: 120px; animation-delay: 2s; }
+.animated-circles .circle:nth-child(5) { top: 30%; left: 60%; width: 110px; height: 110px; animation-delay: 7s; }
+
+/* Circle enimation */
+@keyframes moveCircle {
+  0% {
+    transform: scale(0) translateY(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1) translateY(100px);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0) translateY(200px);
+    opacity: 0;
+  }
+}
+
+.container {
+  background-color: #E3F1F8;
+  border-radius: 20px;
+  padding: 3rem;
+  box-shadow: 0 15px 30px rgba(55, 72, 84, 0.2);
+  text-align: center;
+  max-width: 700px;
+  width: 90%;
+  animation: fadeIn 1s ease-in-out;
+  z-index: 10;
+}
+
+/* container and body animations */
+@keyframes fadeIn {
+  from {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+to {
+  opacity: 1;
+  transform: translateY(0);
+}
+}
+
+/* Back Button Styling */
+.back-button {
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  text-decoration: none;
+  background-color: #374854;
+  color: #D6E6F2;
+  padding: 0.75rem 1.5rem;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease-in-out;
+  z-index: 20;
+}
+
+.back-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Headings and Paragraphs animations */
+.main-heading {
+  color: #374854;
+  font-weight: 700;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  animation: textGlow 1.5s infinite alternate;
+}
+
+@keyframes textGlow {
+  from { text-shadow: 0 0 5px rgba(55, 72, 84, 0.1); }
+  to { text-shadow: 0 0 10px rgba(55, 72, 84, 0.3); }
+}
+
+.sub-text {
+  color: #374854;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  line-height: 1.5;
+}
+
+/* Color Cards and Interactive Animations */
+.color-cards-container {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  perspective: 1000px;
+}
+
+.color-card {
+  width: 80px;
+  height: 80px;
+  border-radius: 15px;
+  box-shadow: 0 8px 16px rgba(55, 72, 84, 0.2);
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transform: scale(1) rotateY(0deg);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dynamic glow on hover */
+.color-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 70%);
+  transition: transform 0.3s ease;
+  transform: scale(0);
+}
+
+.color-card:hover {
+  transform: scale(1.1) translateY(-5px);
+  box-shadow: 0 12px 24px rgba(55, 72, 84, 0.3);
+  z-index: 10;
+}
+
+.color-card:hover::before {
+  transform: scale(1);
+}

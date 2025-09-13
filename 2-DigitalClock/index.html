@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Local Time</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap');
+    
+    body {
+      font-family: 'Roboto Mono', monospace;
+      margin: 0;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color:#D6E6F2;
+      color: #374854;
+      transition: background-color 0.8s ease-in-out;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    
+    .container {
+      background-color: #E3F1F8;
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: 0 15px 30px rgba(55, 72, 84, 0.2);
+      text-align: center;
+      max-width: 600px;
+      width: 90%;
+      animation: fadeIn 1s ease-in-out;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Back Button Styling */
+    .back-button {
+      position: absolute;
+      top: 2rem;
+      left: 2rem;
+      text-decoration: none;
+      background-color: #374854;
+      color: #D6E6F2;
+      padding: 0.75rem 1.5rem;
+      border-radius: 25px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease-in-out;
+      z-index: 20;
+    }
+    
+    .back-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+   
+    .sub-heading {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #374854;
+      margin-bottom: 0.5rem;
+      opacity: 0;
+      animation: slideInLeft 0.8s forwards;
+      animation-delay: 0.5s;
+    }
+    
+    .digital-clock {
+      font-size: 4rem;
+      font-weight: 700;
+      color: #374854;
+      text-shadow: 0 5px 15px rgba(55, 72, 84, 0.1);
+      position: relative;
+      opacity: 0;
+      animation: scaleIn 0.8s forwards;
+      animation-delay: 0.8s;
+      transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    
+    @keyframes slideInLeft {
+      from { transform: translateX(-20px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    
+    @keyframes scaleIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+    </style>
+</head>
+<body>
+  
+  <a href="../index.html" class="back-button">Back to Home Page</a>
+  
+  <div class="container">
+    <h1 class="sub-heading">Your local time</h1>
+    <div class="digital-clock" id="digitalClock"></div>
+  </div>
+  
+  <script src="2pr.js"></script>
+</body>
+</html>

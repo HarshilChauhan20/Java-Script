@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Login/Signup Form</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <a href="../index.html" class="back-button">Back to Home Page</a>
+    <header class="header">
+        <nav>
+            <div class="nav-buttons">
+                <button class="nav-btn" id="show-login">Login</button>
+                <button class="nav-btn" id="show-signup">Signup</button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="form-section login-section active" id="login-form">
+            <h2>Login to your account</h2>
+            <form id="login-form-content">
+                <div class="input-group">
+                    <input type="email" placeholder="youremail@email.com" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="password" required>
+                </div>
+                <button type="submit" class="submit-btn">Login</button>
+            </form>
+        </section>
+
+        <section class="form-section signup-section" id="signup-form">
+            <h2>Create a new account</h2>
+            <form id="signup-form-content">
+                <div class="input-group">
+                    <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="email" placeholder="youremail@email.com" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="password" required>
+                </div>
+                <div class="input-group">
+                    <input type="password" placeholder="Confirm password" required>
+                </div>
+                <button type="submit" class="submit-btn">Signup</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="pr3.js"></script>
+</body>
+</html>
